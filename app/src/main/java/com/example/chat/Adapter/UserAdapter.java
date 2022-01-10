@@ -46,6 +46,12 @@ public class UserAdapter extends RecyclerView.Adapter {
             Glide.with(mContext).load(user.getImageURL()).into(holder1.profile_image);
         }
 
+        if(user.getStatusMsg().equals("default")){
+            holder1.statusMsg.setText("");
+        } else {
+            holder1.statusMsg.setText(user.getStatusMsg());
+        }
+
         holder1.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -64,11 +70,13 @@ public class UserAdapter extends RecyclerView.Adapter {
     public class ViewHolder extends RecyclerView.ViewHolder{
         public TextView username;
         public ImageView profile_image;
+        public TextView statusMsg;
 
         public ViewHolder(View itemView){
             super(itemView);
             username = itemView.findViewById(R.id.username2);
             profile_image = itemView.findViewById(R.id.profile_image);
+            statusMsg = itemView.findViewById(R.id.statusMsg);
         }
     }
 }
